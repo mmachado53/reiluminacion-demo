@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparativas de reiluminación</title>
+<meta name="claude:search" content="Galería de fotos de producto reiluminadas con IA. Al abrir una foto, un visor a pantalla completa la compara con cada variante generada deslizando una línea, con zoom de rueda o pellizco, intensidad ajustable, modelo, coincidencia y costo. Parecido a un antes y después de retoque fotográfico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#161616,#efefef);--soft:light-dark(#5c5c5c,#a9a9a9);--plane:light-dark(#efefed,#1e1e1e);--line:light-dark(#dcdcd8,#333);--red:light-dark(#c8201a,#ff5a4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;font-weight:800}
+h3{font-size:17px;font-weight:600}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--plane)}
+.lead{font-size:17px;max-width:62ch;color:var(--soft);margin-top:12px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--plane)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.cifras b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1}
+.cifras span{font-size:14px;color:var(--soft)}
+.cmp{position:relative;overflow:hidden;border-radius:6px;background:var(--plane);touch-action:pan-y;user-select:none;--x:50%}
+.cmp img{display:block;width:100%;height:auto}
+.cmp .a{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .l{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 3px #0006;pointer-events:none}
+.cmp .l::after{content:"";position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0007}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible+.l::after{outline:3px solid var(--red);outline-offset:2px}
+.tag{position:absolute;bottom:8px;background:#000b;color:#fff;font-size:13px;padding:2px 8px;border-radius:4px;pointer-events:none}
+.tag.i{left:8px}.tag.d{right:8px}
+.nota{font-size:14px;color:var(--soft);margin-top:10px}
+.grupo{margin-top:36px}
+.grupo>p{color:var(--soft);margin:4px 0 16px;max-width:70ch}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:10px}
+.fila{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.gana{color:var(--red);font-weight:600;font-size:14px}
+.seg{display:inline-flex;background:var(--plane);border-radius:6px;padding:3px;gap:2px}
+.alt .seg{background:var(--bg)}
+.seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--soft);padding:10px 12px;border-radius:4px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.barras{display:grid;gap:6px;font-size:14px}
+.barra{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;align-items:center;gap:8px}
+.barra i{display:block;height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.barra i u{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:5px}
+.barra.r i u{background:var(--red)}
+.barra em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.hoja{display:grid;gap:6px}
+.hoja figure{margin:0;position:relative}
+.hoja img{display:block;width:100%;height:auto;border-radius:4px}
+.hoja figcaption{pointer-events:none;position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(#0000,#000b);border-radius:0 0 4px 4px}
+.muestras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:36px 28px;margin-top:28px}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;margin-top:28px}
+.aviso{border-left:3px solid var(--red);padding:2px 0 2px 12px;font-size:15px;max-width:70ch;margin-top:18px}
+footer{font-size:14px;color:var(--soft)}
+.ver{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;cursor:pointer}
+.ver:hover{background:var(--plane)}.ver:focus-visible,.abre:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.abre{all:unset;display:block;cursor:zoom-in;border-radius:4px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:32px}
+.foto{all:unset;cursor:zoom-in;display:flex;flex-direction:column;gap:10px}
+.foto img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block;background:var(--plane)}
+.foto b{font-size:17px}.foto span{font-size:14px;color:var(--soft)}
+.foto:hover img{filter:brightness(1.04)}
+dialog#visor{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#111;color:#eee;font-size:15px}
+dialog#visor[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.vcar{display:flex;align-items:center;gap:8px;padding:10px max(16px,2vw) 0;border-top:1px solid #2a2a2a}
+.vcar>.ver{flex:none;width:44px;padding:0;font-size:22px}
+.vlista{flex:1;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:2px 2px 8px}
+.vit{flex:none;scroll-snap-align:start;width:112px;display:flex;flex-direction:column;gap:4px;padding:0;border:0;background:none;color:#ccc;font:inherit;font-size:13px;text-align:left;cursor:pointer;line-height:1.25}
+.vit img{width:112px;height:84px;object-fit:cover;border-radius:5px;border:2px solid transparent;display:block;background:#222}
+.vit[aria-selected=true] img{border-color:#f0b43c}.vit[aria-selected=true]{color:#fff}
+.vit small{color:#888;font-size:13px}
+.vit:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.vgr{flex:none;align-self:stretch;display:flex;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;color:#888;border-left:1px solid #333;padding:0 4px;scroll-snap-align:start}
+dialog#visor::backdrop{background:#000}
+.vtop,.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px max(16px,2vw)}
+.vtop h3{margin-right:auto;color:#fff}
+.vtop select{font:inherit;font-size:16px;min-height:44px;max-width:100%;background:#222;color:#eee;border:1px solid #444;border-radius:6px;padding:0 10px}
+dialog .ver{color:#eee;border-color:#444}dialog .ver:hover{background:#222}
+.vstage{position:relative;overflow:hidden;touch-action:none;cursor:grab;background:#0b0b0b;--x:50%}
+.vstage.mueve{cursor:grabbing}
+.vcapa{position:absolute;inset:0}
+.vantes{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.vt{position:absolute;left:0;top:0;transform-origin:0 0}
+.vt>*{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none}
+.vstage{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.vstage.px .vt>*{image-rendering:pixelated}
+.vlinea{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 3px #0008;pointer-events:none}
+.vlinea button{pointer-events:auto;position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 6px #0009;cursor:ew-resize;touch-action:none}
+.vlinea button::before{content:"";position:absolute;inset:15px 12px;border-left:2px solid #333;border-right:2px solid #333}
+.vlinea button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.vcarga{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000c;padding:6px 12px;border-radius:6px;margin:0}
+.vbar .seg{background:#222}.vbar .seg button{color:#bbb}.vbar .seg button[aria-pressed=true]{background:#eee;color:#111}
+.vbar label{display:flex;align-items:center;gap:10px}
+.vbar input[type=range]{width:130px;accent-color:#f0b43c}
+.vdatos{display:flex;flex-wrap:wrap;gap:4px 16px;color:#cfcfcf}
+.vdatos b{color:#fff;font-weight:600}
+.vzoom{margin-left:auto;display:flex;align-items:center;gap:8px}
+.vzoom output{min-width:3.5em;text-align:right;font-variant-numeric:tabular-nums}
+.vayuda{font-size:13px;color:#999;width:100%;margin:0}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="band" id="de-cerca"><div class="in">
+  <h1>Comparativas de reiluminación</h1>
+  <p class="lead">Abre una foto para compararla con cada luz generada. Elige la variante en el carrusel, acerca con la rueda del ratón o con dos dedos y arrastra la línea para ver la foto original debajo.</p>
+  <div class="fotos" id="fotos"></div>
+</div></section>
+
+<dialog id="visor" aria-label="Visor comparativo">
+  <div class="vtop">
+    <h3 id="v-titulo"></h3>
+    <button type="button" class="ver" id="v-cerrar">Cerrar</button>
+  </div>
+  <div class="vstage" id="v-stage">
+    <div class="vcapa"><div class="vt" id="v-t1"><canvas id="v-canvas"></canvas><img id="v-cruda" alt="" draggable="false" hidden></div></div>
+    <div class="vcapa vantes"><div class="vt" id="v-t2"><img id="v-orig" alt="Foto original" draggable="false"></div></div>
+    <div class="vlinea"><button type="button" id="v-asa" aria-label="Mover la línea de comparación"></button></div>
+    <span class="tag i">Original</span><span class="tag d" id="v-tag"></span>
+    <p class="vcarga" id="v-carga">Cargando…</p>
+  </div>
+  <div class="vcar">
+    <button type="button" class="ver" id="v-prev" aria-label="Variante anterior">‹</button>
+    <div class="vlista" id="v-var" role="listbox" aria-label="Variante generada"></div>
+    <button type="button" class="ver" id="v-next" aria-label="Variante siguiente">›</button>
+  </div>
+  <div class="vbar">
+    <div class="seg" role="group" aria-label="Qué comparar">
+      <button type="button" id="v-fiel" aria-pressed="true">Detalle original</button><button type="button" id="v-modelo" aria-pressed="false">Directo del modelo</button>
+    </div>
+    <label id="v-int">Intensidad <input type="range" id="v-fuerza" min="0" max="150" step="5" value="50"><output id="v-fv">50%</output></label>
+    <div class="vdatos" id="v-datos"></div>
+    <div class="vzoom"><button type="button" class="ver" id="v-menos" aria-label="Alejar">−</button><output id="v-zoom">1×</output><button type="button" class="ver" id="v-mas" aria-label="Acercar">+</button><button type="button" class="ver" id="v-ajustar">Ajustar</button></div>
+    <p class="vayuda">Rueda o pellizco para acercar · arrastra para moverte · doble clic para acercar ahí · flechas cambian de variante</p>
+  </div>
+</dialog>
+
+<footer class="band"><div class="in">Hecho con el lab de reiluminación · Modelos usados mediante APIMart</div></footer>
+
+<script id="visor-datos" type="application/json">[{"id": "4e8c28", "foto": "IMG_20260123_122706", "orig": "visor/o_4e8c28.jpg", "w": 1800, "h": 2400, "var": [{"modelo": "gemini-nano-banana-3", "nivel": "2K", "costo": 0.048146, "job": "2ecdb9", "esquema": "Editorial dura", "tipo": "Foto final", "fiel": "visor/f_2ecdb9.jpg", "cruda": "visor/m_2ecdb9.jpg", "estimado": 0.0494, "sim": 87, "mini": "visor/t_2ecdb9.jpg", "int": 50}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "2K", "costo": 0.063788, "job": "eba845", "esquema": "Editorial dura", "tipo": "Foto final", "fiel": "visor/f_eba845.jpg", "cruda": "visor/m_eba845.jpg", "estimado": 0.0649, "sim": 62, "mini": "visor/t_eba845.jpg", "int": 50}, {"modelo": "seedream-5-5", "nivel": "2K", "costo": 0.0344, "job": "c6addc", "esquema": "Editorial dura", "tipo": "Foto final", "fiel": "visor/f_c6addc.jpg", "cruda": "visor/m_c6addc.jpg", "estimado": 0.0344, "sim": 52, "mini": "visor/t_c6addc.jpg", "int": 75}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "1K", "costo": 0.04016, "job": "2502ad", "esquema": "Catálogo limpio", "tipo": "Muestrario de 4", "fiel": "visor/f_2502ad_0.jpg", "cruda": "visor/m_2502ad_0.jpg", "estimado": 0.0412, "sim": 83, "mini": "visor/t_2502ad_0.jpg", "int": 75}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "1K", "costo": 0.04016, "job": "2502ad", "esquema": "Softbox héroe", "tipo": "Muestrario de 4", "fiel": "visor/f_2502ad_1.jpg", "cruda": "visor/m_2502ad_1.jpg", "estimado": 0.0412, "sim": 65, "mini": "visor/t_2502ad_1.jpg", "int": 75}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "1K", "costo": 0.04016, "job": "2502ad", "esquema": "Cenital difusa", "tipo": "Muestrario de 4", "fiel": "visor/f_2502ad_2.jpg", "cruda": "visor/m_2502ad_2.jpg", "estimado": 0.0412, "sim": 76, "mini": "visor/t_2502ad_2.jpg", "int": 75}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "1K", "costo": 0.04016, "job": "2502ad", "esquema": "Cosmética luminosa", "tipo": "Muestrario de 4", "fiel": "visor/f_2502ad_3.jpg", "cruda": "visor/m_2502ad_3.jpg", "estimado": 0.0412, "sim": 80, "mini": "visor/t_2502ad_3.jpg", "int": 75}]}, {"id": "0cc2e7", "foto": "IMG_20260123_201238", "orig": "visor/o_0cc2e7.jpg", "w": 1800, "h": 2400, "var": [{"modelo": "gemini-nano-banana-3", "nivel": "2K", "costo": 0.053128, "job": "2db1d3", "esquema": "Softbox héroe", "tipo": "Foto final", "fiel": "visor/f_2db1d3.jpg", "cruda": "visor/m_2db1d3.jpg", "estimado": 0.0494, "sim": 96, "mini": "visor/t_2db1d3.jpg", "int": 100}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "2K", "costo": 0.063832, "job": "e08e5a", "esquema": "Softbox héroe", "tipo": "Foto final", "fiel": "visor/f_e08e5a.jpg", "cruda": "visor/m_e08e5a.jpg", "estimado": 0.0649, "sim": 75, "mini": "visor/t_e08e5a.jpg", "int": 100}, {"modelo": "seedream-5-5", "nivel": "2K", "costo": 0.0344, "job": "56456d", "esquema": "Softbox héroe", "tipo": "Foto final", "fiel": "visor/f_56456d.jpg", "cruda": "visor/m_56456d.jpg", "estimado": 0.0344, "sim": 47, "mini": "visor/t_56456d.jpg", "int": 85}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "1K", "costo": 0.040196, "job": "076df2", "esquema": "Catálogo limpio", "tipo": "Muestrario de 4", "fiel": "visor/f_076df2_0.jpg", "cruda": "visor/m_076df2_0.jpg", "estimado": 0.0412, "sim": 84, "mini": "visor/t_076df2_0.jpg", "int": 100}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "1K", "costo": 0.040196, "job": "076df2", "esquema": "Softbox héroe", "tipo": "Muestrario de 4", "fiel": "visor/f_076df2_1.jpg", "cruda": "visor/m_076df2_1.jpg", "estimado": 0.0412, "sim": 80, "mini": "visor/t_076df2_1.jpg", "int": 80}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "1K", "costo": 0.040196, "job": "076df2", "esquema": "Cenital difusa", "tipo": "Muestrario de 4", "fiel": "visor/f_076df2_3.jpg", "cruda": "visor/m_076df2_3.jpg", "estimado": 0.0412, "sim": 82, "mini": "visor/t_076df2_3.jpg", "int": 100}]}, {"id": "8d7ee2", "foto": "IMG_20260221_115744", "orig": "visor/o_8d7ee2.jpg", "w": 1800, "h": 2400, "var": [{"modelo": "gemini-nano-banana-3", "nivel": "2K", "costo": 0.080792, "job": "88d43a", "esquema": "Catálogo limpio", "tipo": "Muestrario de 9", "fiel": "visor/f_88d43a_0.jpg", "cruda": "visor/m_88d43a_0.jpg", "estimado": 0.05, "sim": 98, "mini": "visor/t_88d43a_0.jpg", "int": 100}, {"modelo": "gemini-nano-banana-3", "nivel": "2K", "costo": 0.080792, "job": "88d43a", "esquema": "Softbox héroe", "tipo": "Muestrario de 9", "fiel": "visor/f_88d43a_1.jpg", "cruda": "visor/m_88d43a_1.jpg", "estimado": 0.05, "sim": 98, "mini": "visor/t_88d43a_1.jpg", "int": 100}, {"modelo": "gemini-nano-banana-3", "nivel": "2K", "costo": 0.080792, "job": "88d43a", "esquema": "Cenital difusa", "tipo": "Muestrario de 9", "fiel": "visor/f_88d43a_3.jpg", "cruda": "visor/m_88d43a_3.jpg", "estimado": 0.05, "sim": 85, "mini": "visor/t_88d43a_3.jpg", "int": 100}, {"modelo": "gemini-nano-banana-3", "nivel": "2K", "costo": 0.080792, "job": "88d43a", "esquema": "Editorial dura", "tipo": "Muestrario de 9", "fiel": "visor/f_88d43a_4.jpg", "cruda": "visor/m_88d43a_4.jpg", "estimado": 0.05, "sim": 65, "mini": "visor/t_88d43a_4.jpg", "int": 100}, {"modelo": "gemini-nano-banana-3", "nivel": "2K", "costo": 0.080792, "job": "88d43a", "esquema": "Textura rasante", "tipo": "Muestrario de 9", "fiel": "visor/f_88d43a_5.jpg", "cruda": "visor/m_88d43a_5.jpg", "estimado": 0.05, "sim": 92, "mini": "visor/t_88d43a_5.jpg", "int": 100}, {"modelo": "gemini-nano-banana-3", "nivel": "2K", "costo": 0.080792, "job": "88d43a", "esquema": "Cosmética luminosa", "tipo": "Muestrario de 9", "fiel": "visor/f_88d43a_6.jpg", "cruda": "visor/m_88d43a_6.jpg", "estimado": 0.05, "sim": 98, "mini": "visor/t_88d43a_6.jpg", "int": 100}, {"modelo": "gemini-nano-banana-3", "nivel": "2K", "costo": 0.080792, "job": "88d43a", "esquema": "Ventana natural", "tipo": "Muestrario de 9", "fiel": "visor/f_88d43a_7.jpg", "cruda": "visor/m_88d43a_7.jpg", "estimado": 0.05, "sim": 99, "mini": "visor/t_88d43a_7.jpg", "int": 100}, {"modelo": "gemini-nano-banana-3", "nivel": "2K", "costo": 0.080792, "job": "88d43a", "esquema": "Lifestyle cálido", "tipo": "Muestrario de 9", "fiel": "visor/f_88d43a_8.jpg", "cruda": "visor/m_88d43a_8.jpg", "estimado": 0.05, "sim": 85, "mini": "visor/t_88d43a_8.jpg", "int": 50}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "2K", "costo": 0.065608, "job": "58a3e7", "esquema": "Catálogo limpio", "tipo": "Muestrario de 9", "fiel": "visor/f_58a3e7_0.jpg", "cruda": "visor/m_58a3e7_0.jpg", "estimado": 0.0671, "sim": 87, "mini": "visor/t_58a3e7_0.jpg", "int": 100}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "2K", "costo": 0.065608, "job": "58a3e7", "esquema": "Softbox héroe", "tipo": "Muestrario de 9", "fiel": "visor/f_58a3e7_1.jpg", "cruda": "visor/m_58a3e7_1.jpg", "estimado": 0.0671, "sim": 84, "mini": "visor/t_58a3e7_1.jpg", "int": 100}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "2K", "costo": 0.065608, "job": "58a3e7", "esquema": "Cenital difusa", "tipo": "Muestrario de 9", "fiel": "visor/f_58a3e7_3.jpg", "cruda": "visor/m_58a3e7_3.jpg", "estimado": 0.0671, "sim": 84, "mini": "visor/t_58a3e7_3.jpg", "int": 100}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "2K", "costo": 0.065608, "job": "58a3e7", "esquema": "Editorial dura", "tipo": "Muestrario de 9", "fiel": "visor/f_58a3e7_4.jpg", "cruda": "visor/m_58a3e7_4.jpg", "estimado": 0.0671, "sim": 65, "mini": "visor/t_58a3e7_4.jpg", "int": 100}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "2K", "costo": 0.065608, "job": "58a3e7", "esquema": "Textura rasante", "tipo": "Muestrario de 9", "fiel": "visor/f_58a3e7_5.jpg", "cruda": "visor/m_58a3e7_5.jpg", "estimado": 0.0671, "sim": 79, "mini": "visor/t_58a3e7_5.jpg", "int": 100}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "2K", "costo": 0.065608, "job": "58a3e7", "esquema": "Cosmética luminosa", "tipo": "Muestrario de 9", "fiel": "visor/f_58a3e7_6.jpg", "cruda": "visor/m_58a3e7_6.jpg", "estimado": 0.0671, "sim": 85, "mini": "visor/t_58a3e7_6.jpg", "int": 100}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "2K", "costo": 0.065608, "job": "58a3e7", "esquema": "Ventana natural", "tipo": "Muestrario de 9", "fiel": "visor/f_58a3e7_7.jpg", "cruda": "visor/m_58a3e7_7.jpg", "estimado": 0.0671, "sim": 85, "mini": "visor/t_58a3e7_7.jpg", "int": 100}, {"modelo": "gpt-image-2.6-sunburst", "nivel": "2K", "costo": 0.065608, "job": "58a3e7", "esquema": "Lifestyle cálido", "tipo": "Muestrario de 9", "fiel": "visor/f_58a3e7_8.jpg", "cruda": "visor/m_58a3e7_8.jpg", "estimado": 0.0671, "sim": 79, "mini": "visor/t_58a3e7_8.jpg", "int": 50}]}]</script>
+<script>
+{
+const $ = s => document.querySelector(s)
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+const NOMBRE = { 'gpt-image-2.6-sunburst': 'GPT Image 2.6 Sunburst', 'gemini-nano-banana-3': 'Nano Banana 3', 'seedream-5-5': 'Seedream 5.5' }
+const FOTO = n => n.endsWith('-limpia') ? 'Baberos (limpios)' : { IMG_20260123_122706: 'Baberos', IMG_20260123_201238: 'Sudadera', IMG_20260221_115744: 'Calcetines y moño' }[n] || n
+const usd = n => n == null ? '–' : 'US$' + n.toFixed(3)
+
+// ---------- visor ----------
+const VIS = JSON.parse(document.getElementById('visor-datos').textContent)
+const dlg = $('#visor'), stage = $('#v-stage'), cv = $('#v-canvas'), orig = $('#v-orig'), cruda = $('#v-cruda'), t1 = $('#v-t1'), t2 = $('#v-t2')
+const CORTO = m => NOMBRE[m].replace(' 2.6 Sunburst', '')
+let F = null, VAR = null, vmodo = 'fiel', fuerza = .5, V = { s: 1, s0: 1, tx: 0, ty: 0, w: 1, h: 1 }, cargaN = 0
+
+$('#fotos').innerHTML = VIS.map(f => `<button type="button" class="foto" data-f="${esc(f.id)}"><img src="img/o_${esc(f.id)}.jpg" alt="${esc(FOTO(f.foto))}" loading="lazy"><b>${esc(FOTO(f.foto))}</b><span>${f.var.length} variantes generadas · ${new Set(f.var.map(v => v.modelo)).size} modelos</span></button>`).join('')
+
+// WebGL: misma fórmula del lab, la luz se escala en espacio lineal
+const gl = cv.getContext('webgl', { premultipliedAlpha: false, antialias: false })
+let prog = null, texO = null, texF = null
+if (gl) {
+  const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return s }
+  prog = gl.createProgram()
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x+1.,1.-p.y)*.5;gl_Position=vec4(p,0.,1.);}'))
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `precision highp float;uniform sampler2D o,f;uniform float t;varying vec2 uv;
+    vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
+    vec3 srgb(vec3 x){x=clamp(x,0.,1.);return mix(x*12.92,1.055*pow(x,vec3(1./2.4))-.055,step(.0031308,x));}
+    void main(){vec3 a=lin(texture2D(o,uv).rgb),b=lin(texture2D(f,uv).rgb);vec3 r=(a+.012)*pow((b+.012)/(a+.012),vec3(t))-.012;gl_FragColor=vec4(srgb(r),1.);}`))
+  gl.linkProgram(prog); gl.useProgram(prog)
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
+  const lp = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0)
+  gl.uniform1i(gl.getUniformLocation(prog, 'o'), 0); gl.uniform1i(gl.getUniformLocation(prog, 'f'), 1)
+  const tx = u => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(gl.TEXTURE_2D, x); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return x }
+  texO = tx(0); texF = tx(1)
+}
+function subir(u, tex, img) { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img) }
+function pintar() { if (!gl || !VAR) return; gl.viewport(0, 0, cv.width, cv.height); gl.uniform1f(gl.getUniformLocation(prog, 't'), fuerza); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) }
+const cargar = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = mal; i.src = src })
+
+async function abrir(fid, job, esquema) {
+  F = VIS.find(f => f.id === fid); if (!F) return
+  $('#v-titulo').textContent = FOTO(F.foto)
+  let g0 = ''
+  $('#v-var').innerHTML = F.var.map((v, i) => {
+    const g = v.tipo === 'Foto final' ? 'Foto final' : v.tipo + ' · ' + CORTO(v.modelo)
+    const sep = g !== g0 ? `<span class="vgr" aria-hidden="true">${esc(g)}</span>` : ''; g0 = g
+    return sep + `<button type="button" class="vit" role="option" aria-selected="false" data-i="${i}"><img src="${esc(v.mini)}" alt="" loading="lazy">${esc(v.esquema)}<small>${esc(CORTO(v.modelo))} · ${esc(v.nivel)}</small></button>`
+  }).join('')
+  const k = Math.max(0, F.var.findIndex(v => v.job === job && v.esquema === esquema))
+  if (!dlg.open) dlg.showModal()
+  V.w = F.w; V.h = F.h
+  for (const t of [t1, t2]) { t.style.width = F.w + 'px'; t.style.height = F.h + 'px' }
+  cv.width = F.w; cv.height = F.h
+  ajustar()
+  orig.src = F.orig
+  await elegir(k, true)
+}
+let actual = 0
+async function elegir(k, nueva) {
+  const n = ++cargaN; VAR = F.var[k]; actual = k
+  const fz = $('#v-fuerza'); if (VAR.int != null && fz.value != VAR.int) { fz.value = VAR.int; fuerza = VAR.int / 100; $('#v-fv').textContent = VAR.int + '%' }
+  document.querySelectorAll('#v-var .vit').forEach(b => b.setAttribute('aria-selected', +b.dataset.i === k))
+  document.querySelector(`#v-var .vit[data-i="${k}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: nueva ? 'auto' : 'smooth' })
+  $('#v-carga').hidden = false
+  $('#v-tag').textContent = VAR.esquema + (vmodo === 'fiel' ? '' : ' · del modelo')
+  const sim = VAR.sim, hoja = VAR.tipo !== 'Foto final'
+  $('#v-datos').innerHTML = `<span>Modelo <b>${esc(NOMBRE[VAR.modelo])}</b> · ${esc(VAR.nivel)}</span><span>${esc(VAR.tipo)}</span><span>Coincidencia del modelo <b>${sim}%</b></span><span>Costó <b>${usd(VAR.costo)}</b>${hoja ? ' la hoja completa' : ''} (estimado ${usd(VAR.estimado)})</span>`
+  try {
+    if (vmodo === 'modelo' || !gl) {
+      const src = vmodo === 'modelo' ? VAR.cruda : VAR.fiel
+      await cargar(src); if (n !== cargaN) return
+      cruda.src = src; cruda.hidden = false; cv.hidden = true
+    } else {
+      const [o, f] = await Promise.all([cargar(F.orig), cargar(VAR.fiel)]); if (n !== cargaN) return
+      subir(0, texO, o); subir(1, texF, f); pintar(); cv.hidden = false; cruda.hidden = true
+    }
+    $('#v-carga').hidden = true
+  } catch { if (n === cargaN) $('#v-carga').textContent = 'No se pudo cargar la imagen' }
+}
+function modoV(m) {
+  vmodo = m; $('#v-fiel').setAttribute('aria-pressed', m === 'fiel'); $('#v-modelo').setAttribute('aria-pressed', m === 'modelo')
+  $('#v-int').hidden = m !== 'fiel' || !gl; elegir(actual)
+}
+$('#v-fiel').addEventListener('click', () => modoV('fiel'))
+$('#v-modelo').addEventListener('click', () => modoV('modelo'))
+$('#v-var').addEventListener('click', e => { const b = e.target.closest('.vit'); if (b) elegir(+b.dataset.i) })
+const paso = d => elegir((actual + d + F.var.length) % F.var.length)
+$('#v-prev').addEventListener('click', () => paso(-1)); $('#v-next').addEventListener('click', () => paso(1))
+$('#v-fuerza').addEventListener('input', e => { fuerza = e.target.value / 100; $('#v-fv').textContent = e.target.value + '%'; pintar() })
+$('#v-cerrar').addEventListener('click', () => dlg.close())
+if (!gl) $('#v-int').hidden = true
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-f]'); if (!b || b.closest('dialog')) return
+  abrir(b.dataset.f, b.dataset.j, b.dataset.e)
+})
+
+// zoom y desplazamiento
+function aplicarV() {
+  const r = stage.getBoundingClientRect(), W = V.w * V.s, H = V.h * V.s
+  V.tx = W <= r.width ? (r.width - W) / 2 : Math.min(0, Math.max(r.width - W, V.tx))
+  V.ty = H <= r.height ? (r.height - H) / 2 : Math.min(0, Math.max(r.height - H, V.ty))
+  const tr = `translate(${V.tx}px,${V.ty}px) scale(${V.s})`
+  t1.style.transform = tr; t2.style.transform = tr
+  stage.classList.toggle('px', V.s >= 2)
+  $('#v-zoom').textContent = (V.s / V.s0).toFixed(V.s / V.s0 < 10 ? 1 : 0).replace('.0', '') + '×'
+}
+function ajustar() { const r = stage.getBoundingClientRect(); V.s0 = V.s = Math.min(r.width / V.w, r.height / V.h) || 1; aplicarV() }
+function zoomEn(px, py, f) {
+  const ns = Math.min(Math.max(V.s * f, V.s0), Math.max(V.s0 * 2, 12))
+  V.tx = px - (px - V.tx) * ns / V.s; V.ty = py - (py - V.ty) * ns / V.s; V.s = ns; aplicarV()
+}
+const centro = () => { const r = stage.getBoundingClientRect(); return [r.width / 2, r.height / 2] }
+$('#v-mas').addEventListener('click', () => zoomEn(...centro(), 1.6))
+$('#v-menos').addEventListener('click', () => zoomEn(...centro(), 1 / 1.6))
+$('#v-ajustar').addEventListener('click', ajustar)
+stage.addEventListener('wheel', e => {
+  e.preventDefault(); const r = stage.getBoundingClientRect()
+  zoomEn(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)))
+}, { passive: false })
+stage.addEventListener('dblclick', e => {
+  const r = stage.getBoundingClientRect()
+  if (V.s > V.s0 * 1.05) ajustar(); else zoomEn(e.clientX - r.left, e.clientY - r.top, 4)
+})
+const ptr = new Map(); let prev = null
+const gesto = () => { const p = [...ptr.values()]; const r = stage.getBoundingClientRect()
+  if (p.length === 1) return { x: p[0].x - r.left, y: p[0].y - r.top, d: 0 }
+  return { x: (p[0].x + p[1].x) / 2 - r.left, y: (p[0].y + p[1].y) / 2 - r.top, d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) } }
+stage.addEventListener('dragstart', e => e.preventDefault())
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('.vlinea')) return
+  e.preventDefault()
+  try { stage.setPointerCapture(e.pointerId) } catch {} ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); prev = gesto(); stage.classList.add('mueve')
+})
+stage.addEventListener('pointermove', e => {
+  if (!ptr.has(e.pointerId)) return
+  ptr.set(e.pointerId, { x: e.clientX, y: e.clientY })
+  const g = gesto(); if (!prev) { prev = g; return }
+  V.tx += g.x - prev.x; V.ty += g.y - prev.y
+  if (ptr.size > 1 && prev.d) zoomEn(g.x, g.y, g.d / prev.d); else aplicarV()
+  prev = g
+})
+const soltar = e => { ptr.delete(e.pointerId); prev = ptr.size ? gesto() : null; if (!ptr.size) stage.classList.remove('mueve') }
+stage.addEventListener('pointerup', soltar); stage.addEventListener('pointercancel', soltar)
+// línea de comparación
+const asa = $('#v-asa'); let xv = 50
+const ponX = x => { xv = Math.min(100, Math.max(0, x)); stage.style.setProperty('--x', xv + '%') }
+asa.addEventListener('pointerdown', e => { e.stopPropagation(); asa.setPointerCapture(e.pointerId) })
+asa.addEventListener('pointermove', e => { if (!asa.hasPointerCapture(e.pointerId)) return; const r = stage.getBoundingClientRect(); ponX((e.clientX - r.left) / r.width * 100) })
+asa.addEventListener('keydown', e => { const d = { ArrowLeft: -2, ArrowRight: 2 }[e.key]; if (d) { e.preventDefault(); ponX(xv + (e.shiftKey ? d * 5 : d)) } })
+dlg.addEventListener('keydown', e => { if (e.target === asa) return; if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); paso(e.key === 'ArrowLeft' ? -1 : 1) } if (e.key === '+' || e.key === '=') zoomEn(...centro(), 1.4); if (e.key === '-') zoomEn(...centro(), 1 / 1.4); if (e.key === '0') ajustar() })
+const roV = new ResizeObserver(() => { if (dlg.open) { const k = V.s / V.s0; const r = stage.getBoundingClientRect(); V.s0 = Math.min(r.width / V.w, r.height / V.h) || 1; V.s = V.s0 * k; aplicarV() } })
+roV.observe(stage)
+}
+</script>
+</body>
+</html>
