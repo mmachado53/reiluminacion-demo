@@ -98,16 +98,38 @@ dialog .ver{color:#eee;border-color:#444}dialog .ver:hover{background:#222}
 .vlinea button{pointer-events:auto;position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 6px #0009;cursor:ew-resize;touch-action:none}
 .vlinea button::before{content:"";position:absolute;inset:15px 12px;border-left:2px solid #333;border-right:2px solid #333}
 .vlinea button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.vcarga{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000c;padding:6px 12px;border-radius:6px;margin:0}
+.vcarga{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#000c;padding:4px 12px;border-radius:14px;margin:0;font-size:13px;pointer-events:none}
 .vbar .seg{background:#222}.vbar .seg button{color:#bbb}.vbar .seg button[aria-pressed=true]{background:#eee;color:#111}
 .vbar label{display:flex;align-items:center;gap:10px}
 .vbar input[type=range]{width:130px;accent-color:#f0b43c}
 .vdatos{display:flex;flex-wrap:wrap;gap:4px 16px;color:#cfcfcf}
 .vdatos b{color:#fff;font-weight:600}
+.vdatos i{font-style:normal}
 .vzoom{margin-left:auto;display:flex;align-items:center;gap:8px}
 .vzoom output{min-width:3.5em;text-align:right;font-variant-numeric:tabular-nums}
 .vayuda{font-size:13px;color:#999;width:100%;margin:0}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.vtop,.vbar,.vcar{touch-action:manipulation}
+@media(max-width:700px){
+dialog#visor{font-size:14px}
+.vtop{padding:6px 12px;flex-wrap:nowrap}
+.vtop h3{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcar{padding:6px 10px 0}
+.vcar>.ver,.vzoom,.vayuda{display:none}
+.vlista{gap:8px;padding-bottom:6px}
+.vit{width:72px;gap:2px}
+.vit img{width:72px;height:64px}
+.vit span,.vit small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vgr{font-size:0;width:1px;padding:0;margin:0 2px;background:#3a3a3a;border:0}
+.vtipo,.vest{display:none}
+.vbar{padding:8px 12px 12px;gap:8px 12px}
+.vbar .seg button{padding:6px 10px;font-size:13px;min-height:40px}
+.vbar label{flex:1 1 150px;gap:8px}
+.vbar input[type=range]{flex:1;width:auto;min-width:0}
+.vdatos{width:100%;font-size:13px;gap:2px 10px}
+.vdatos i{font-style:normal}
+.tag{font-size:13px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -121,7 +143,7 @@ dialog .ver{color:#eee;border-color:#444}dialog .ver:hover{background:#222}
 <dialog id="visor" aria-label="Visor comparativo">
   <div class="vtop">
     <h3 id="v-titulo"></h3>
-    <button type="button" class="ver" id="v-cerrar">Cerrar</button>
+    <button type="button" class="ver" id="v-cerrar" aria-label="Cerrar visor">Cerrar</button>
   </div>
   <div class="vstage" id="v-stage">
     <div class="vcapa"><div class="vt" id="v-t1"><canvas id="v-canvas"></canvas><img id="v-cruda" alt="" draggable="false" hidden></div></div>
@@ -186,6 +208,8 @@ if (gl) {
 function subir(u, tex, img) { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img) }
 function pintar() { if (!gl || !VAR) return; gl.viewport(0, 0, cv.width, cv.height); gl.uniform1f(gl.getUniformLocation(prog, 't'), fuerza); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) }
 const cargar = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = mal; i.src = src })
+// para WebGL: decodificar fuera del hilo principal (mucho más rápido en celulares)
+const bitmap = src => self.createImageBitmap ? fetch(src).then(r => { if (!r.ok) throw r.status; return r.blob() }).then(b => createImageBitmap(b)) : cargar(src)
 
 async function abrir(fid, job, esquema) {
   F = VIS.find(f => f.id === fid); if (!F) return
@@ -194,7 +218,7 @@ async function abrir(fid, job, esquema) {
   $('#v-var').innerHTML = F.var.map((v, i) => {
     const g = v.tipo === 'Foto final' ? 'Foto final' : v.tipo + ' · ' + CORTO(v.modelo)
     const sep = g !== g0 ? `<span class="vgr" aria-hidden="true">${esc(g)}</span>` : ''; g0 = g
-    return sep + `<button type="button" class="vit" role="option" aria-selected="false" data-i="${i}"><img src="${esc(v.mini)}" alt="" loading="lazy">${esc(v.esquema)}<small>${esc(CORTO(v.modelo))} · ${esc(v.nivel)}</small></button>`
+    return sep + `<button type="button" class="vit" role="option" aria-selected="false" data-i="${i}"><img src="${esc(v.mini)}" alt="" loading="lazy"><span>${esc(v.esquema)}</span><small>${esc(CORTO(v.modelo))} · ${esc(v.nivel)}</small></button>`
   }).join('')
   const k = Math.max(0, F.var.findIndex(v => v.job === job && v.esquema === esquema))
   if (!dlg.open) dlg.showModal()
@@ -205,7 +229,7 @@ async function abrir(fid, job, esquema) {
   orig.src = F.orig
   await elegir(k, true)
 }
-let actual = 0
+let actual = 0, texOsrc = null
 async function elegir(k, nueva) {
   const n = ++cargaN; VAR = F.var[k]; actual = k
   const fz = $('#v-fuerza'); if (VAR.int != null && fz.value != VAR.int) { fz.value = VAR.int; fuerza = VAR.int / 100; $('#v-fv').textContent = VAR.int + '%' }
@@ -214,15 +238,17 @@ async function elegir(k, nueva) {
   $('#v-carga').hidden = false
   $('#v-tag').textContent = VAR.esquema + (vmodo === 'fiel' ? '' : ' · del modelo')
   const sim = VAR.sim, hoja = VAR.tipo !== 'Foto final'
-  $('#v-datos').innerHTML = `<span>Modelo <b>${esc(NOMBRE[VAR.modelo])}</b> · ${esc(VAR.nivel)}</span><span>${esc(VAR.tipo)}</span><span>Coincidencia del modelo <b>${sim}%</b></span><span>Costó <b>${usd(VAR.costo)}</b>${hoja ? ' la hoja completa' : ''} (estimado ${usd(VAR.estimado)})</span>`
+  $('#v-datos').innerHTML = `<span>Modelo <b>${esc(NOMBRE[VAR.modelo])}</b> · ${esc(VAR.nivel)}</span><span class="vtipo">${esc(VAR.tipo)}</span><span>Coincidencia del modelo <b>${sim}%</b></span><span>Costó <b>${usd(VAR.costo)}</b>${hoja ? ' la hoja completa' : ''} <i class="vest"> (estimado ${usd(VAR.estimado)})</i></span>`
   try {
     if (vmodo === 'modelo' || !gl) {
       const src = vmodo === 'modelo' ? VAR.cruda : VAR.fiel
       await cargar(src); if (n !== cargaN) return
       cruda.src = src; cruda.hidden = false; cv.hidden = true
     } else {
-      const [o, f] = await Promise.all([cargar(F.orig), cargar(VAR.fiel)]); if (n !== cargaN) return
-      subir(0, texO, o); subir(1, texF, f); pintar(); cv.hidden = false; cruda.hidden = true
+      if (cv.hidden || texOsrc !== F.orig) { cruda.src = VAR.fiel; cruda.hidden = false; cv.hidden = true }
+      const [o, f] = await Promise.all([texOsrc === F.orig ? null : bitmap(F.orig), bitmap(VAR.fiel)]); if (n !== cargaN) return
+      if (o) { subir(0, texO, o); texOsrc = F.orig }
+      subir(1, texF, f); pintar(); cv.hidden = false; cruda.hidden = true
     }
     $('#v-carga').hidden = true
   } catch { if (n === cargaN) $('#v-carga').textContent = 'No se pudo cargar la imagen' }
@@ -280,16 +306,32 @@ stage.addEventListener('pointerdown', e => {
   if (e.target.closest('.vlinea')) return
   e.preventDefault()
   try { stage.setPointerCapture(e.pointerId) } catch {} ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); prev = gesto(); stage.classList.add('mueve')
+  if (ptr.size === 1) toque = { x: e.clientX, y: e.clientY, movio: false }; else if (toque) toque.movio = true
 })
 stage.addEventListener('pointermove', e => {
   if (!ptr.has(e.pointerId)) return
   ptr.set(e.pointerId, { x: e.clientX, y: e.clientY })
+  if (toque && Math.hypot(e.clientX - toque.x, e.clientY - toque.y) > 8) toque.movio = true
   const g = gesto(); if (!prev) { prev = g; return }
   V.tx += g.x - prev.x; V.ty += g.y - prev.y
   if (ptr.size > 1 && prev.d) zoomEn(g.x, g.y, g.d / prev.d); else aplicarV()
   prev = g
 })
-const soltar = e => { ptr.delete(e.pointerId); prev = ptr.size ? gesto() : null; if (!ptr.size) stage.classList.remove('mueve') }
+let toque = null, ultimo = null
+const soltar = e => {
+  ptr.delete(e.pointerId); prev = ptr.size ? gesto() : null
+  if (ptr.size) return
+  stage.classList.remove('mueve')
+  // doble toque en pantallas táctiles (el dblclick no llega con touch-action:none)
+  if (e.type === 'pointerup' && e.pointerType !== 'mouse' && toque && !toque.movio) {
+    const ahora = performance.now()
+    if (ultimo && ahora - ultimo.t < 320 && Math.hypot(e.clientX - ultimo.x, e.clientY - ultimo.y) < 40) {
+      const r = stage.getBoundingClientRect(); ultimo = null
+      if (V.s > V.s0 * 1.05) ajustar(); else zoomEn(e.clientX - r.left, e.clientY - r.top, 4)
+    } else ultimo = { t: ahora, x: e.clientX, y: e.clientY }
+  }
+  toque = null
+}
 stage.addEventListener('pointerup', soltar); stage.addEventListener('pointercancel', soltar)
 // línea de comparación
 const asa = $('#v-asa'); let xv = 50
